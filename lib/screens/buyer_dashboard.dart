@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../config/color_constants.dart';
 import 'buyer/delivery_tracking_screen.dart';
 import 'common/profile_screen.dart';
 import 'common/wallet_screen.dart';
@@ -42,34 +43,65 @@ class BuyerDashboard extends StatelessWidget {
           FadeSlideIn(
             child: Container(
               width: double.infinity,
-              color: Colors.green.withOpacity(0.05),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AppColors.primary.withOpacity(0.14),
+                    AppColors.primaryLight.withOpacity(0.05),
+                  ],
+                ),
+              ),
               child: Stack(
                 children: [
                   const Positioned.fill(
-                    child: AgriFieldPattern(
-                      color: Colors.green,
-                      opacity: 0.07,
+                    child: AnimatedAgriMotionBackground(
+                      color: AppColors.primary,
+                      opacity: 0.08,
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Fresh from Farm!',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.green,
-                          ),
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 1120),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    'Fresh from Farm!',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.green,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    'Get the best quality crops directly from farmers',
+                                    style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: Image.asset(
+                                'assets/images/stock_market_fresh.jpg',
+                                width: 72,
+                                height: 52,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Get the best quality crops directly from farmers',
-                          style: TextStyle(color: Colors.grey[600], fontSize: 12),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ],
@@ -114,23 +146,35 @@ class BuyerDashboard extends StatelessWidget {
           
           // Products Grid
           Expanded(
-            child: GridView.builder(
-              padding: const EdgeInsets.all(16),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 0.75,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1120),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final crossAxisCount = constraints.maxWidth >= 960
+                        ? 4
+                        : (constraints.maxWidth >= 640 ? 3 : 2);
+                    return GridView.builder(
+                      padding: const EdgeInsets.all(16),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: crossAxisCount,
+                        childAspectRatio: 0.75,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                      ),
+                      itemCount: _sampleProducts.length,
+                      itemBuilder: (context, index) {
+                        return FadeSlideIn(
+                          delay: Duration(milliseconds: 60 + index * 60),
+                          child: HoverScaleEffect(
+                            child: _buildProductCard(_sampleProducts[index]),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
               ),
-              itemCount: _sampleProducts.length,
-              itemBuilder: (context, index) {
-                return FadeSlideIn(
-                  delay: Duration(milliseconds: 60 + index * 60),
-                  child: HoverScaleEffect(
-                    child: _buildProductCard(_sampleProducts[index]),
-                  ),
-                );
-              },
             ),
           ),
         ],

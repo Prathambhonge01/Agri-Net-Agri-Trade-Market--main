@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../config/color_constants.dart';
 import 'farmer/soil_tests_screen.dart';
 import 'farmer/crop_advisory_screen.dart';
 import 'farmer/equipment_booking_screen.dart';
@@ -44,45 +45,65 @@ class FarmerDashboard extends StatelessWidget {
           FadeSlideIn(
             child: Container(
               width: double.infinity,
-              decoration: BoxDecoration(
-                color: Colors.green.withOpacity(0.1),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AppColors.primaryDark,
+                    AppColors.primary,
+                    AppColors.primaryLight,
+                  ],
+                ),
               ),
               child: Stack(
                 children: [
-                  const Positioned.fill(
-                    child: AgriFieldPattern(
-                      color: Colors.green,
-                      opacity: 0.08,
+                  Positioned.fill(
+                    child: Opacity(
+                      opacity: 0.16,
+                      child: Image.asset(
+                        'assets/images/stock_harvest_banner.jpg',
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                      ),
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Welcome Back,',
-                          style: TextStyle(color: Colors.grey, fontSize: 14),
-                        ),
-                        const Text(
-                          'Farmer',
-                          style: TextStyle(
-                            color: Colors.green,
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
+                  const Positioned.fill(
+                    child: AnimatedAgriMotionBackground(opacity: 0.12),
+                  ),
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 1120),
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _buildInfoCard('₹0', 'Balance'),
-                            const SizedBox(width: 20),
-                            _buildInfoCard('0', 'Listings'),
-                            const SizedBox(width: 20),
-                            _buildInfoCard('0', 'Orders'),
+                            const Text(
+                              'Welcome Back,',
+                              style: TextStyle(color: Colors.white70, fontSize: 14),
+                            ),
+                            const Text(
+                              'Farmer',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            Row(
+                              children: [
+                                _buildInfoCard('₹0', 'Balance'),
+                                const SizedBox(width: 14),
+                                _buildInfoCard('0', 'Listings'),
+                                const SizedBox(width: 14),
+                                _buildInfoCard('0', 'Orders'),
+                              ],
+                            ),
                           ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ],
@@ -226,22 +247,31 @@ class FarmerDashboard extends StatelessWidget {
   }
 
   Widget _buildInfoCard(String value, String label) {
-    return Column(
-      children: [
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: Colors.green,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.16),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withOpacity(0.25)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: const TextStyle(fontSize: 12, color: Colors.grey),
-        ),
-      ],
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: const TextStyle(fontSize: 12, color: Colors.white70),
+          ),
+        ],
+      ),
     );
   }
 
