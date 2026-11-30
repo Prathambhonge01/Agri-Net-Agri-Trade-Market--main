@@ -29,11 +29,25 @@ const pool = mysql.createPool({
     queueLimit: 0
 });
 
-// Test database connection
+const fs = require('fs');
+const path = require('path');
+
+// Test database connection and ensure schema tables exist
 async function testConnection() {
     try {
         const connection = await pool.getConnection();
         console.log('✅ MySQL Database connected successfully');
+        const schemaPath = path.join(__dirname, 'schema.sql');
+        if (fs.existsSync(schemaPath)) {
+            const rawSql = fs.readFileSync(schemaPath, 'utf8')
+                .replace(/CREATE DATABASE IF NOT EXISTS.*?;/gi, '')
+                .replace(/USE\s+\w+\s*;/gi, '');
+            const statements = rawSql.split(';').map(s => s.trim()).filter(Boolean);
+            for (const stmt of statements) {
+                await connection.query(stmt);
+            }
+            console.log('✅ Database schema verified');
+        }
         connection.release();
     } catch (error) {
         console.error('❌ Database connection failed:', error.message);
