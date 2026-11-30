@@ -25,3 +25,4 @@ services:
         generateValue: true
       - key: CORS_ORIGIN
         value: "*"
+
