@@ -12,7 +12,7 @@ dependencies:
  
 
   # UI & Design
-  cupertino_icons: ^1.0.6
+  cupertino_icons: ">=1.0.6 <3.0.0"
   google_fonts: ^6.1.0
 
   # Network & API
