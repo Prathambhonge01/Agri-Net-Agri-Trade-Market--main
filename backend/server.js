@@ -24,6 +24,7 @@ const pool = mysql.createPool({
     password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD,
     database: process.env.DB_NAME || process.env.MYSQLDATABASE,
     ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: true } : undefined,
+    allowPublicKeyRetrieval: process.env.DB_SSL !== 'true',
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
