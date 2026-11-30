@@ -16,13 +16,13 @@ app.use(cors({
 }));
 app.use(express.json());
 
-// Database connection pool
+// Database connection pool (supports both custom DB_* and Railway MYSQL* env vars)
 const pool = mysql.createPool({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT) || 3306,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
+    host: process.env.DB_HOST || process.env.MYSQLHOST,
+    port: Number(process.env.DB_PORT || process.env.MYSQLPORT) || 3306,
+    user: process.env.DB_USER || process.env.MYSQLUSER,
+    password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD,
+    database: process.env.DB_NAME || process.env.MYSQLDATABASE,
     ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: true } : undefined,
     waitForConnections: true,
     connectionLimit: 10,
