@@ -82,8 +82,8 @@ class _WalletScreenState extends State<WalletScreen> {
       
       final response = await ApiService.addTransaction(
         amount: result,
-        type: 'credit',
-        description: 'Added money to wallet',
+        type: 'sandbox_credit',
+        description: 'Sandbox Demo Top-up',
       );
       
       if (mounted) {

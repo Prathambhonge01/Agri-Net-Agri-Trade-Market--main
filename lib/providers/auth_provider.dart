@@ -93,7 +93,7 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
     
     try {
-      print('📤 Login request for: $phone');
+      debugPrint('Login request initiated');
       
       final response = await http.post(
         Uri.parse('$baseUrl/login'),
@@ -104,7 +104,7 @@ class AuthProvider extends ChangeNotifier {
         }),
       ).timeout(const Duration(seconds: 10));
       
-      print('📥 Login response status: ${response.statusCode}');
+      debugPrint('Login response status: ${response.statusCode}');
       
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -119,7 +119,7 @@ class AuthProvider extends ChangeNotifier {
           
           _isLoading = false;
           notifyListeners();
-          print('✅ Login successful for: ${_currentUser?['name']}');
+          debugPrint('Login successful');
           return true;
         }
       }
@@ -129,7 +129,7 @@ class AuthProvider extends ChangeNotifier {
       return false;
       
     } catch (e) {
-      print('❌ Login error: $e');
+      debugPrint('Login error: $e');
       _isLoading = false;
       notifyListeners();
       return false;
@@ -145,7 +145,7 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
     
     try {
-      print('📝 Register: ${userData['full_name']}, ${userData['phone']}, ${userData['role']}');
+      debugPrint('Registering account');
       
       final response = await http.post(
         Uri.parse('$baseUrl/register'),
@@ -170,7 +170,7 @@ class AuthProvider extends ChangeNotifier {
           
           _isLoading = false;
           notifyListeners();
-          print('✅ Registration successful!');
+          debugPrint('Registration successful');
           return true;
         }
       }
@@ -180,7 +180,7 @@ class AuthProvider extends ChangeNotifier {
       return false;
       
     } catch (e) {
-      print('❌ Registration error: $e');
+      debugPrint('Registration error: $e');
       _isLoading = false;
       notifyListeners();
       return false;
@@ -199,7 +199,7 @@ class AuthProvider extends ChangeNotifier {
     _profileData = null;
     _isLoggedIn = false;
     notifyListeners();
-    print('🔓 User logged out');
+    debugPrint('User logged out');
   }
   
   // ============================================
@@ -223,11 +223,11 @@ class AuthProvider extends ChangeNotifier {
         if (data['success'] == true) {
           _profileData = data['data'];
           notifyListeners();
-          print('✅ Profile fetched successfully');
+          debugPrint('Profile fetched successfully');
         }
       }
     } catch (e) {
-      print('❌ Fetch profile error: $e');
+      debugPrint('Fetch profile error: $e');
     }
   }
   
@@ -251,7 +251,7 @@ class AuthProvider extends ChangeNotifier {
       }
       return false;
     } catch (e) {
-      print('❌ Update profile error: $e');
+      debugPrint('Update profile error: $e');
       return false;
     }
   }

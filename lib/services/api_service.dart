@@ -253,16 +253,28 @@ class ApiService {
 
   static Future<Map<String, dynamic>> getMarketplace({
     String? category,
+    String? search,
+    String? sort,
+    int limit = 50,
+    int offset = 0,
   }) async {
-
-    String url = '$baseUrl/marketplace';
-
-    if (category != null && category != 'all') {
-      url += '?category=$category';
+    final params = <String, String>{
+      'limit': limit.toString(),
+      'offset': offset.toString(),
+    };
+    if (category != null && category.toLowerCase() != 'all') {
+      params['category'] = category;
+    }
+    if (search != null && search.trim().isNotEmpty) {
+      params['search'] = search.trim();
+    }
+    if (sort != null && sort.isNotEmpty) {
+      params['sort'] = sort;
     }
 
+    final uri = Uri.parse('$baseUrl/marketplace').replace(queryParameters: params);
     final response = await http
-        .get(Uri.parse(url))
+        .get(uri)
         .timeout(const Duration(seconds: 10));
 
     return jsonDecode(response.body);
@@ -379,9 +391,10 @@ class ApiService {
     required double amount,
     required String type,
     required String description,
+    String? idempotencyKey,
   }) async {
-
     final token = await getToken();
+    final key = idempotencyKey ?? '${DateTime.now().microsecondsSinceEpoch}-${amount.toStringAsFixed(2)}';
 
     final response = await http
         .post(
@@ -389,11 +402,13 @@ class ApiService {
           headers: {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer $token',
+            'Idempotency-Key': key,
           },
           body: jsonEncode({
             'amount': amount,
             'type': type,
             'description': description,
+            'idempotency_key': key,
           }),
         )
         .timeout(const Duration(seconds: 10));

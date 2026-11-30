@@ -160,6 +160,7 @@ CREATE TABLE IF NOT EXISTS transactions (
     amount DECIMAL(15,2) NOT NULL,
     type ENUM('credit', 'debit') NOT NULL,
     description VARCHAR(500),
+    idempotency_key VARCHAR(128) UNIQUE,
     status ENUM('pending', 'completed', 'failed') DEFAULT 'completed',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (wallet_id) REFERENCES wallets(id) ON DELETE CASCADE

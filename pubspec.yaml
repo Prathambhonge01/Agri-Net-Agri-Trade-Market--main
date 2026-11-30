@@ -3,7 +3,7 @@ description: A digital marketplace connecting farmers directly with buyers
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"  # ← THIS WAS MISSING
+  sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
@@ -17,7 +17,6 @@ dependencies:
 
   # Network & API
   http: ^1.1.0
-  dio: ^5.4.0
   logger: ^2.0.2+1
 
   # Storage

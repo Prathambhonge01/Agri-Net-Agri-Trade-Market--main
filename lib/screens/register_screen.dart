@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
-import '../../services/api_service.dart';  // ← ADD THIS IMPORT
+import '../../services/api_service.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -56,17 +56,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
   
-  // ← UPDATE THIS METHOD
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
-    
-    print('📝 Starting registration...');
-    print('Name: ${_nameController.text}');
-    print('Phone: ${_phoneController.text}');
-    print('Role: $_selectedRole');
-    
+
     setState(() => _isLoading = true);
-    
+
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
     final success = await authProvider.register({
       'full_name': _nameController.text.trim(),
@@ -75,21 +69,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
       'password': _passwordController.text,
       'role': _selectedRole,
     });
-    
-    print('Registration result: $success');
-    
+
     if (mounted) {
       setState(() => _isLoading = false);
-      
+
       if (success) {
-        print('✅ Registration successful! Navigating to dashboard...');
         if (authProvider.isFarmer()) {
           Navigator.pushReplacementNamed(context, '/farmer-dashboard');
         } else {
           Navigator.pushReplacementNamed(context, '/buyer-dashboard');
         }
       } else {
-        print('❌ Registration failed');
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Registration failed. Please try again.'),
