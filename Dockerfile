@@ -5,3 +5,4 @@ RUN npm install --omit=dev
 COPY backend/ .
 EXPOSE 5000
 CMD ["npm", "start"]
+

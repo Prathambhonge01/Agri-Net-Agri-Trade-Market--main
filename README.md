@@ -1,248 +1,122 @@
-# 🌾 AgriNet — Digital Agricultural Marketplace
+# AgriNet — Digital Agricultural Marketplace
 
-AgriNet is a **full-stack digital marketplace** connecting farmers directly with buyers. Built with **Flutter** (mobile + web) and a **Node.js/Express** backend with **MySQL**, it provides quality-verified crop trading, soil testing, equipment booking, digital payments, and more.
+AgriNet is a full-stack digital marketplace connecting farmers directly with agricultural buyers. Built with **Flutter** (Web and Mobile) and a **Node.js / Express** REST API backed by **MySQL**, it supports crop listings, marketplace search/filtering, soil test booking, equipment rental booking, user Q&A advisory, and a transactional wallet ledger.
 
----
+## Problem Statement
 
-## ✨ Features
+Smallholder farmers often rely on fragmented intermediaries with limited price transparency, while buyers struggle to source graded produce directly from verified farms. AgriNet provides a unified platform for direct discovery, quality-graded listings, farm service bookings, and transparent transaction tracking.
 
-### For Farmers
-- **Sell Crops** — List crops with quality grades and pricing
-- **Quality Check** — AI-assisted crop quality assessment via image analysis
-- **Soil Testing** — Book soil tests and view detailed results (pH, N/P/K)
-- **Crop Advisory** — Expert farming advice and alerts
-- **Equipment Booking** — Rent agricultural equipment with date selection
-- **Training Videos** — Learn modern farming techniques
-- **Payments & Wallet** — Track earnings and manage digital wallet
+## Implemented Features
 
-### For Buyers
-- **Browse Marketplace** — Search and filter available crops
-- **Place Orders** — Order directly from verified farmers
-- **Delivery Tracking** — Track order delivery status
-- **Quality Reports** — View quality certifications
-- **Payments** — Secure transaction history
+### Farmers
+- **Farmer Dashboard:** Displays live wallet balance, active listing count, and order count with pull-to-refresh.
+- **Crop Listings:** Create, view, update status (`active`, `sold`, `inactive`), and delete crop listings with ownership verification.
+- **Soil Testing:** Book soil tests and view test history (`GET/POST /api/soil-tests`).
+- **Equipment Rental:** Browse available equipment and book date ranges with server-side duration and pricing validation.
+- **Quality Check (Prototype):** Client-side heuristic crop grade and price estimator with explicit prototype disclaimer.
+
+### Buyers
+- **Marketplace:** Live API-backed crop discovery with keyword search, category filtering, price sorting, and product detail modals.
+- **Cart Preview:** Local cart selection counter (server-side checkout/order settlement is planned).
 
 ### Common
-- **User Authentication** — Phone-based registration with JWT tokens
-- **Profile Management** — Edit personal, farm/business, and bank details
-- **Digital Wallet** — Add funds, send money, view transaction history
+- **Authentication:** Phone + password registration and login with `bcrypt` password hashing and `HS256` JWT tokens.
+- **Profile Management:** Role-specific farmer/buyer profile fields with server-side field allowlisting.
+- **Wallet Ledger:** Atomic MySQL transactions with `FOR UPDATE` row locking, integer paise arithmetic, `Idempotency-Key` replay protection, and sandbox-only demo credits (`ALLOW_SANDBOX_WALLET=true`).
 
----
+## Architecture
 
-## 🏗 Architecture
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full system diagram, security model, and database migration guide.
 
-```
-┌─────────────────────┐     HTTP/REST     ┌─────────────────────┐
-│   Flutter App       │ ◄──────────────► │  Node.js Backend    │
-│   (Android/iOS/Web) │                   │  (Express.js)       │
-│                     │                   │                     │
-│  • Provider State   │                   │  • JWT Auth         │
-│  • Material 3 UI    │                   │  • REST API         │
-│  • Dio/HTTP Client  │                   │  • bcrypt Passwords │
-└─────────────────────┘                   └────────┬────────────┘
-                                                   │
-                                          ┌────────▼────────────┐
-                                          │   MySQL Database    │
-                                          │   (agrinet_db)      │
-                                          │                     │
-                                          │  • users, farmers   │
-                                          │  • buyers, wallets  │
-                                          │  • crop_listings    │
-                                          │  • equipment        │
-                                          │  • soil_tests       │
-                                          └─────────────────────┘
+```text
+Flutter App (Web / Mobile)  ──HTTPS/REST──▶  Express API (backend/server.js)  ──mysql2──▶  MySQL 8
 ```
 
----
-
-## 🛠 Technology Stack
+## Technology Stack
 
 | Layer | Technology |
-|---|---|
-| **Frontend** | Flutter 3.x (Dart ≥3.0) |
-| **State Management** | Provider |
-| **Networking** | http, Dio |
-| **Local Storage** | SharedPreferences, FlutterSecureStorage |
-| **Backend** | Node.js, Express.js |
-| **Database** | MySQL (mysql2/promise) |
-| **Authentication** | JWT (jsonwebtoken), bcrypt |
-| **Platforms** | Android, iOS, Web |
+| --- | --- |
+| Frontend | Flutter 3.x (Dart >= 3.0), Provider, `http`, `shared_preferences`, `image_picker` |
+| Backend | Node.js, Express.js, `bcrypt`, `jsonwebtoken`, `cors`, `dotenv` |
+| Database | MySQL 8 (`mysql2/promise`) |
+| Hosting | Vercel (Flutter Web), Railway (Express API + MySQL) |
 
----
-
-## 📁 Project Structure
-
-```
-agrinet/
-├── lib/
-│   ├── main.dart                    # App entry point
-│   ├── config/
-│   │   ├── app_config.dart          # API URLs & environment config
-│   │   └── color_constants.dart     # App color palette
-│   ├── core/services/
-│   │   ├── api_service.dart         # Dio-based API client (alternate)
-│   │   └── storage_service.dart     # Secure & shared storage
-│   ├── models/
-│   │   ├── user_model.dart
-│   │   ├── crop_model.dart
-│   │   └── quality_model.dart
-│   ├── providers/
-│   │   └── auth_provider.dart       # Authentication state
-│   ├── services/
-│   │   └── api_service.dart         # HTTP-based API client (active)
-│   └── screens/
-│       ├── splash_screen.dart
-│       ├── home_screen.dart
-│       ├── login_screen.dart
-│       ├── register_screen.dart
-│       ├── farmer_dashboard.dart
-│       ├── buyer_dashboard.dart
-│       ├── crop_listing_screen.dart
-│       ├── quality_check_screen.dart
-│       ├── farmer/                  # Farmer-specific screens
-│       ├── buyer/                   # Buyer-specific screens
-│       └── common/                  # Shared screens
-├── backend/
-│   ├── server.js                    # Express API server
-│   ├── package.json
-│   └── .env.example                 # Environment template
-├── android/                         # Android platform
-├── ios/                             # iOS platform
-├── web/                             # Flutter Web
-├── assets/images/                   # App assets
-├── test/                            # Widget tests
-└── pubspec.yaml                     # Flutter dependencies
-```
-
----
-
-## 🚀 Getting Started
+## Local Installation
 
 ### Prerequisites
+- Flutter SDK >= 3.0
+- Node.js >= 20
+- MySQL >= 8.0
 
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) ≥ 3.0
-- [Node.js](https://nodejs.org/) ≥ 16
-- [MySQL](https://dev.mysql.com/downloads/) ≥ 8.0
-- Android Studio / Xcode (for mobile)
-- Chrome (for web)
+### 1. Database Setup
+1. Start MySQL and run [`backend/schema.sql`](backend/schema.sql).
+2. For existing databases, apply [`backend/migrations/001_security_hardening.sql`](backend/migrations/001_security_hardening.sql).
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/KartikPrasad05/Agri-Net-Agri-Trade-Market-.git
-cd Agri-Net-Agri-Trade-Market-
-```
-
-### 2. Set Up the Database
-
-Create a MySQL database named `agrinet_db` and run the required table migrations. The backend will create necessary tables on first run.
-
-### 3. Set Up the Backend
-
+### 2. Backend Setup
 ```bash
 cd backend
 cp .env.example .env
-# Edit .env with your database credentials and JWT secret
+# Edit .env with your MySQL credentials and a strong >= 32-char JWT_SECRET
 npm install
 npm start
 ```
 
-The backend server starts at `http://localhost:5000`.
-
-### 4. Set Up Flutter
-
+### 3. Frontend Setup
 ```bash
-# From project root
 flutter pub get
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:5000/api
 ```
 
-### 5. Run the App
+## Environment Variables (`backend/.env`)
 
-**Android/iOS:**
-```bash
-flutter run
-```
+| Variable | Description | Example |
+| --- | --- | --- |
+| `PORT` | HTTP server port | `5000` |
+| `DB_HOST` / `MYSQLHOST` | MySQL host | `127.0.0.1` |
+| `DB_PORT` / `MYSQLPORT` | MySQL port | `3306` |
+| `DB_USER` / `MYSQLUSER` | MySQL user | `root` |
+| `DB_PASSWORD` / `MYSQLPASSWORD` | MySQL password | — |
+| `DB_NAME` / `MYSQLDATABASE` | MySQL database name | `agrinet_db` |
+| `DB_SSL` | Enable TLS (`true` / `false`) | `false` |
+| `JWT_SECRET` | Strong secret (`>= 32` chars in production) | — |
+| `CORS_ORIGIN` | Comma-separated allowed origins | `https://agrinet-web.vercel.app` |
+| `ALLOW_SANDBOX_WALLET` | Enable `sandbox_credit` demo top-ups | `false` |
 
-**Web:**
-```bash
-flutter run -d chrome
-```
+## API Reference
 
-**Custom API URL:**
-```bash
-flutter run --dart-define=API_BASE_URL=https://your-api-server.com/api
-```
+- `GET /api/test` — Health check
+- `POST /api/register` — Register `farmer` or `buyer`
+- `POST /api/login` — Authenticate and receive JWT
+- `GET /api/profile`, `PUT /api/profile` — Fetch or update allowlisted profile fields
+- `GET /api/marketplace` — Public crop listings (`category`, `search`, `min_price`, `max_price`, `quality`, `sort`, `limit`, `offset`)
+- `POST /api/crop-listings`, `GET /api/farmer/listings`, `PUT /api/crop-listings/:id/status`, `DELETE /api/crop-listings/:id` — Farmer listing CRUD (owner-verified)
+- `GET/POST /api/soil-tests`, `PUT /api/soil-tests/:id` (`admin` only)
+- `GET /api/equipment`, `POST /api/equipment/book`, `GET /api/equipment/bookings`
+- `GET/POST /api/questions`
+- `GET /api/wallet`, `POST /api/wallet/transaction` (`debit`, or `sandbox_credit` when enabled)
 
----
-
-## 🔐 Environment Variables
-
-### Backend (`backend/.env`)
-
-| Variable | Description |
-|---|---|
-| `PORT` | Server port (default: 5000) |
-| `DB_HOST` | MySQL host |
-| `DB_PORT` | MySQL port (default: 3306) |
-| `DB_USER` | MySQL username |
-| `DB_PASSWORD` | MySQL password |
-| `DB_NAME` | Database name |
-| `JWT_SECRET` | Secret key for JWT tokens |
-
-### Flutter (compile-time)
-
-| Define | Description |
-|---|---|
-| `API_BASE_URL` | Override the API base URL |
-
----
-
-## 📸 Screenshots
-
-<!-- Add screenshots here -->
-*Screenshots coming soon*
-
----
-
-## 🌐 Deployment
-
-### Backend Deployment
-
-The Node.js backend can be deployed on:
-- [Railway](https://railway.app)
-- [Render](https://render.com)
-- [Heroku](https://heroku.com)
-- Any VPS with Node.js and MySQL
-
-### Flutter Web Deployment
+## Testing
 
 ```bash
-flutter build web --dart-define=API_BASE_URL=https://your-api.com/api
+# Backend security, RBAC, IDOR, and wallet tests
+cd backend && npm test
+
+# Flutter static analysis and widget tests
+flutter analyze
+flutter test
 ```
 
-Deploy the `build/web/` folder to:
-- [Firebase Hosting](https://firebase.google.com/docs/hosting)
-- [Vercel](https://vercel.com)
-- [Netlify](https://netlify.com)
+## Deployment
 
----
+- **Frontend (Vercel):** Configured in [`vercel.json`](vercel.json) to build Flutter Web with `API_BASE_URL` pointing to the backend.
+- **Backend (Railway):** Configured with [`Dockerfile`](Dockerfile) and [`backend/schema.sql`](backend/schema.sql) auto-initialization.
 
-## 🤝 Contributing
+## Known Limitations
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+- **Quality Check:** Uses client-side heuristic rules rather than a trained ML model.
+- **Order Checkout:** Cart UI is a local preview; end-to-end order placement and real-money payment gateway settlement are not yet implemented.
+- **Admin Portal:** Administrative endpoints (such as `PUT /api/soil-tests/:id`) are locked to the `admin` role until an admin interface is built.
 
----
+## License
 
-## 📄 License
-
-This project is for educational purposes.
-
----
-
-## 👥 Authors
-
-- **Kartik Prasad** — [GitHub](https://github.com/KartikPrasad05)
+MIT License — see [LICENSE](LICENSE).

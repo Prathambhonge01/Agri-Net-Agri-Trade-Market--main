@@ -67,12 +67,26 @@ app.*.map.json
 # Node.js Backend
 backend/node_modules/
 backend/.env
+backend/.env.*
+!backend/.env.example
 backend/package-lock.json
 
-# Environment files
+# Environment & Secrets
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Databases & Dumps
+*.sqlite
+*.db
+*.sql.gz
+
+# Generated Reports & Logs
+analyze.txt
+coverage/
 
 # Generated files
 *.g.dart
