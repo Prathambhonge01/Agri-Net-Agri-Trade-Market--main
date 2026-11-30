@@ -91,10 +91,17 @@ class _SplashScreenState extends State<SplashScreen>
                         ),
                       ],
                     ),
-                    child: const Icon(
-                      Icons.agriculture,
-                      size: 60,
-                      color: AppColors.primary,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(30),
+                      child: Image.asset(
+                        'assets/images/agrinet_logo.jpg',
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const Icon(
+                          Icons.agriculture,
+                          size: 60,
+                          color: AppColors.primary,
+                        ),
+                      ),
                     ),
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../config/color_constants.dart';
 import '../widgets/animated_effects.dart';
+import '../widgets/agri_graphics.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -15,9 +16,31 @@ class HomeScreen extends StatelessWidget {
             floating: true,
             pinned: true,
             backgroundColor: Colors.white,
-            title: const Text(
-              'AgriNet',
-              style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
+            title: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    'assets/images/agrinet_logo.jpg',
+                    width: 30,
+                    height: 30,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const Icon(
+                      Icons.agriculture,
+                      color: AppColors.primary,
+                      size: 24,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Text(
+                  'AgriNet',
+                  style: TextStyle(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
             ),
             actions: [
               TextButton(
@@ -43,7 +66,6 @@ class HomeScreen extends StatelessWidget {
           // Hero Section
           SliverToBoxAdapter(
             child: Container(
-              padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
@@ -51,7 +73,24 @@ class HomeScreen extends StatelessWidget {
                   colors: [AppColors.primary, AppColors.primaryLight],
                 ),
               ),
-              child: Column(
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Opacity(
+                      opacity: 0.16,
+                      child: Image.asset(
+                        'assets/images/hero_farm.jpg',
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                      ),
+                    ),
+                  ),
+                  const Positioned.fill(
+                    child: AgriFieldPattern(opacity: 0.1),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
                 children: [
                   const FadeSlideIn(
                     child: Text(
@@ -106,7 +145,10 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
             ),
-          ),
+          ],
+        ),
+      ),
+    ),
           
           // Features Section
           SliverPadding(

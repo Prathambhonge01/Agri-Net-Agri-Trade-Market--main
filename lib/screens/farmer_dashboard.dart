@@ -9,6 +9,7 @@ import 'quality_check_screen.dart';
 import 'common/profile_screen.dart';
 import 'common/wallet_screen.dart';
 import '../widgets/animated_effects.dart';
+import '../widgets/agri_graphics.dart';
 
 class FarmerDashboard extends StatelessWidget {
   const FarmerDashboard({super.key});
@@ -43,34 +44,46 @@ class FarmerDashboard extends StatelessWidget {
           FadeSlideIn(
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: Colors.green.withOpacity(0.1),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Stack(
                 children: [
-                  const Text(
-                    'Welcome Back,',
-                    style: TextStyle(color: Colors.grey, fontSize: 14),
-                  ),
-                  const Text(
-                    'Farmer',
-                    style: TextStyle(
+                  const Positioned.fill(
+                    child: AgriFieldPattern(
                       color: Colors.green,
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
+                      opacity: 0.08,
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      _buildInfoCard('₹0', 'Balance'),
-                      const SizedBox(width: 20),
-                      _buildInfoCard('0', 'Listings'),
-                      const SizedBox(width: 20),
-                      _buildInfoCard('0', 'Orders'),
-                    ],
+                  Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Welcome Back,',
+                          style: TextStyle(color: Colors.grey, fontSize: 14),
+                        ),
+                        const Text(
+                          'Farmer',
+                          style: TextStyle(
+                            color: Colors.green,
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            _buildInfoCard('₹0', 'Balance'),
+                            const SizedBox(width: 20),
+                            _buildInfoCard('0', 'Listings'),
+                            const SizedBox(width: 20),
+                            _buildInfoCard('0', 'Orders'),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

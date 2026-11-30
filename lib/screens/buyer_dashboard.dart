@@ -3,6 +3,7 @@ import 'buyer/delivery_tracking_screen.dart';
 import 'common/profile_screen.dart';
 import 'common/wallet_screen.dart';
 import '../widgets/animated_effects.dart';
+import '../widgets/agri_graphics.dart';
 
 class BuyerDashboard extends StatelessWidget {
   const BuyerDashboard({super.key});
@@ -41,23 +42,35 @@ class BuyerDashboard extends StatelessWidget {
           FadeSlideIn(
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(16),
               color: Colors.green.withOpacity(0.05),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Stack(
                 children: [
-                  const Text(
-                    'Fresh from Farm!',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                  const Positioned.fill(
+                    child: AgriFieldPattern(
                       color: Colors.green,
+                      opacity: 0.07,
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Get the best quality crops directly from farmers',
-                    style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Fresh from Farm!',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.green,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Get the best quality crops directly from farmers',
+                          style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -192,11 +205,20 @@ class BuyerDashboard extends StatelessWidget {
                 top: Radius.circular(12),
               ),
             ),
-            child: Center(
-              child: Icon(
-                product['icon'],
-                size: 50,
-                color: Colors.white,
+            child: ClipRRect(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(12),
+              ),
+              child: Image.asset(
+                product['image'] as String,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Center(
+                  child: Icon(
+                    product['icon'],
+                    size: 50,
+                    color: Colors.white,
+                  ),
+                ),
               ),
             ),
           ),
@@ -301,6 +323,7 @@ final List<Map<String, dynamic>> _sampleProducts = [
     'rating': 4.8,
     'icon': Icons.grass,
     'color': Colors.amber.shade700,
+    'image': 'assets/images/crop_wheat.jpg',
   },
   {
     'name': 'Rice',
@@ -311,6 +334,7 @@ final List<Map<String, dynamic>> _sampleProducts = [
     'rating': 4.9,
     'icon': Icons.agriculture,
     'color': Colors.brown.shade400,
+    'image': 'assets/images/crop_rice.jpg',
   },
   {
     'name': 'Tomato',
@@ -321,6 +345,7 @@ final List<Map<String, dynamic>> _sampleProducts = [
     'rating': 4.6,
     'icon': Icons.food_bank,
     'color': Colors.red.shade400,
+    'image': 'assets/images/crop_tomato.jpg',
   },
   {
     'name': 'Potato',
@@ -331,6 +356,7 @@ final List<Map<String, dynamic>> _sampleProducts = [
     'rating': 4.7,
     'icon': Icons.circle,
     'color': Colors.brown.shade300,
+    'image': 'assets/images/crop_potato.jpg',
   },
   {
     'name': 'Onion',
@@ -341,6 +367,7 @@ final List<Map<String, dynamic>> _sampleProducts = [
     'rating': 4.5,
     'icon': Icons.circle,
     'color': Colors.purple.shade300,
+    'image': 'assets/images/crop_onion.jpg',
   },
   {
     'name': 'Chilli',
@@ -351,5 +378,6 @@ final List<Map<String, dynamic>> _sampleProducts = [
     'rating': 4.8,
     'icon': Icons.local_fire_department,
     'color': Colors.red.shade700,
+    'image': 'assets/images/crop_chilli.jpg',
   },
 ];
