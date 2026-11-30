@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../config/color_constants.dart';
+import '../widgets/animated_effects.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -52,33 +53,53 @@ class HomeScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const Text(
-                    'Welcome to AgriNet',
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                  const FadeSlideIn(
+                    child: Text(
+                      'Welcome to AgriNet',
+                      style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'India\'s Largest Digital Marketplace for Farmers & Buyers',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 16, color: Colors.white70),
+                  const FadeSlideIn(
+                    delay: Duration(milliseconds: 100),
+                    child: Text(
+                      'India\'s Largest Digital Marketplace for Farmers & Buyers',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 16, color: Colors.white70),
+                    ),
                   ),
                   const SizedBox(height: 32),
                   Row(
                     children: [
                       Expanded(
-                        child: _buildStatCard('50,000+', 'Farmers'),
+                        child: FadeSlideIn(
+                          delay: const Duration(milliseconds: 180),
+                          child: HoverScaleEffect(
+                            child: _buildStatCard('50,000+', 'Farmers'),
+                          ),
+                        ),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
-                        child: _buildStatCard('₹100 Cr+', 'Transactions'),
+                        child: FadeSlideIn(
+                          delay: const Duration(milliseconds: 260),
+                          child: HoverScaleEffect(
+                            child: _buildStatCard('₹100 Cr+', 'Transactions'),
+                          ),
+                        ),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
-                        child: _buildStatCard('10,000+', 'Buyers'),
+                        child: FadeSlideIn(
+                          delay: const Duration(milliseconds: 340),
+                          child: HoverScaleEffect(
+                            child: _buildStatCard('10,000+', 'Buyers'),
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -99,11 +120,16 @@ class HomeScreen extends StatelessWidget {
               ),
               delegate: SliverChildBuilderDelegate(
                 (context, index) {
-                  return _buildFeatureCard(
-                    features[index]['icon'] as IconData,
-                    features[index]['title'] as String,
-                    features[index]['description'] as String,
-                    features[index]['color'] as Color,
+                  return FadeSlideIn(
+                    delay: Duration(milliseconds: 100 + index * 70),
+                    child: HoverScaleEffect(
+                      child: _buildFeatureCard(
+                        features[index]['icon'] as IconData,
+                        features[index]['title'] as String,
+                        features[index]['description'] as String,
+                        features[index]['color'] as Color,
+                      ),
+                    ),
                   );
                 },
                 childCount: features.length,
@@ -124,9 +150,30 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 24),
                   Row(
                     children: [
-                      Expanded(child: _buildStepCard('1', 'Register', 'Create free account')),
-                      Expanded(child: _buildStepCard('2', 'Connect', 'Find trading partners')),
-                      Expanded(child: _buildStepCard('3', 'Transact', 'Safe & secure payments')),
+                      Expanded(
+                        child: FadeSlideIn(
+                          delay: const Duration(milliseconds: 120),
+                          child: HoverScaleEffect(
+                            child: _buildStepCard('1', 'Register', 'Create free account'),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: FadeSlideIn(
+                          delay: const Duration(milliseconds: 220),
+                          child: HoverScaleEffect(
+                            child: _buildStepCard('2', 'Connect', 'Find trading partners'),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: FadeSlideIn(
+                          delay: const Duration(milliseconds: 320),
+                          child: HoverScaleEffect(
+                            child: _buildStepCard('3', 'Transact', 'Safe & secure payments'),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ],

@@ -8,6 +8,7 @@ import 'farmer/equipment_history_screen.dart';
 import 'quality_check_screen.dart';
 import 'common/profile_screen.dart';
 import 'common/wallet_screen.dart';
+import '../widgets/animated_effects.dart';
 
 class FarmerDashboard extends StatelessWidget {
   const FarmerDashboard({super.key});
@@ -39,38 +40,40 @@ class FarmerDashboard extends StatelessWidget {
       body: Column(
         children: [
           // Welcome Section
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.green.withOpacity(0.1),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Welcome Back,',
-                  style: TextStyle(color: Colors.grey, fontSize: 14),
-                ),
-                const Text(
-                  'Farmer',
-                  style: TextStyle(
-                    color: Colors.green,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
+          FadeSlideIn(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.green.withOpacity(0.1),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Welcome Back,',
+                    style: TextStyle(color: Colors.grey, fontSize: 14),
                   ),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    _buildInfoCard('₹0', 'Balance'),
-                    const SizedBox(width: 20),
-                    _buildInfoCard('0', 'Listings'),
-                    const SizedBox(width: 20),
-                    _buildInfoCard('0', 'Orders'),
-                  ],
-                ),
-              ],
+                  const Text(
+                    'Farmer',
+                    style: TextStyle(
+                      color: Colors.green,
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      _buildInfoCard('₹0', 'Balance'),
+                      const SizedBox(width: 20),
+                      _buildInfoCard('0', 'Listings'),
+                      const SizedBox(width: 20),
+                      _buildInfoCard('0', 'Orders'),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
           
@@ -230,41 +233,46 @@ class FarmerDashboard extends StatelessWidget {
   }
 
   Widget _buildFunctionCard(String title, IconData icon, Color color, VoidCallback onTap) {
-    return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  icon,
-                  size: 40,
-                  color: color,
-                ),
+    return FadeSlideIn(
+      delay: const Duration(milliseconds: 120),
+      child: HoverScaleEffect(
+        child: Card(
+          elevation: 3,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: color.withOpacity(0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      icon,
+                      size: 40,
+                      color: color,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ),
-              const SizedBox(height: 12),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
+            ),
           ),
         ),
       ),

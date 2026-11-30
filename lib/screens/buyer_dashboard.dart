@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'buyer/delivery_tracking_screen.dart';
 import 'common/profile_screen.dart';
 import 'common/wallet_screen.dart';
+import '../widgets/animated_effects.dart';
 
 class BuyerDashboard extends StatelessWidget {
   const BuyerDashboard({super.key});
@@ -37,27 +38,29 @@ class BuyerDashboard extends StatelessWidget {
       body: Column(
         children: [
           // Welcome Banner
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            color: Colors.green.withOpacity(0.05),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Fresh from Farm!',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.green,
+          FadeSlideIn(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              color: Colors.green.withOpacity(0.05),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Fresh from Farm!',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.green,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Get the best quality crops directly from farmers',
-                  style: TextStyle(color: Colors.grey[600], fontSize: 12),
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  Text(
+                    'Get the best quality crops directly from farmers',
+                    style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                  ),
+                ],
+              ),
             ),
           ),
           
@@ -108,7 +111,12 @@ class BuyerDashboard extends StatelessWidget {
               ),
               itemCount: _sampleProducts.length,
               itemBuilder: (context, index) {
-                return _buildProductCard(_sampleProducts[index]);
+                return FadeSlideIn(
+                  delay: Duration(milliseconds: 60 + index * 60),
+                  child: HoverScaleEffect(
+                    child: _buildProductCard(_sampleProducts[index]),
+                  ),
+                );
               },
             ),
           ),
@@ -146,17 +154,20 @@ class BuyerDashboard extends StatelessWidget {
   }
 
   Widget _buildChip(String label, bool isSelected) {
-    return Container(
-      margin: const EdgeInsets.only(right: 8),
-      child: FilterChip(
-        label: Text(label),
-        selected: isSelected,
-        onSelected: (selected) {},
-        backgroundColor: Colors.grey.shade100,
-        selectedColor: Colors.green,
-        labelStyle: TextStyle(
-          color: isSelected ? Colors.white : Colors.black87,
-          fontSize: 13,
+    return HoverScaleEffect(
+      hoverScale: 1.05,
+      child: Container(
+        margin: const EdgeInsets.only(right: 8),
+        child: FilterChip(
+          label: Text(label),
+          selected: isSelected,
+          onSelected: (selected) {},
+          backgroundColor: Colors.grey.shade100,
+          selectedColor: Colors.green,
+          labelStyle: TextStyle(
+            color: isSelected ? Colors.white : Colors.black87,
+            fontSize: 13,
+          ),
         ),
       ),
     );

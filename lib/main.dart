@@ -17,6 +17,7 @@ import 'screens/buyer/delivery_tracking_screen.dart';
 import 'screens/common/profile_screen.dart';
 import 'screens/farmer/equipment_history_screen.dart';
 import 'screens/common/wallet_screen.dart';
+import 'widgets/animated_effects.dart';
 
 void main() {
   runApp(const AgriNetApp());
@@ -37,6 +38,15 @@ class AgriNetApp extends StatelessWidget {
         theme: ThemeData(
           primarySwatch: Colors.green,
           useMaterial3: true,
+          pageTransitionsTheme: const PageTransitionsTheme(
+            builders: {
+              TargetPlatform.android: FadeSlidePageTransitionsBuilder(),
+              TargetPlatform.iOS: FadeSlidePageTransitionsBuilder(),
+              TargetPlatform.windows: FadeSlidePageTransitionsBuilder(),
+              TargetPlatform.macOS: FadeSlidePageTransitionsBuilder(),
+              TargetPlatform.linux: FadeSlidePageTransitionsBuilder(),
+            },
+          ),
         ),
         initialRoute: '/',
         routes: {
